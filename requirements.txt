@@ -1,0 +1,5 @@
+agno[os]
+openai>=1.51.0
+mcp
+fastapi
+uvicorn[standard]
