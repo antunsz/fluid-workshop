@@ -1,9 +1,30 @@
 from agno.agent import Agent
 from agno.db.sqlite import SqliteDb
 from agno.models.azure import AzureOpenAI
+from agno.knowledge.embedder.azure_openai import AzureOpenAIEmbedder
 from agno.os import AgentOS
 from agno.tools.mcp import MCPTools
+from agno.knowledge.knowledge import Knowledge
+from agno.vectordb.chroma import ChromaDb
+
 import os
+
+knowledge = Knowledge(
+    vector_db=ChromaDb(
+        collection="vectors",
+        path="data/chromadb",
+        persistent_client=True,
+        embedder=AzureOpenAIEmbedder(
+            azure_endpoint=os.getenv("AZURE_OPENAI_ENDPOINT"),
+            api_key=os.getenv("AZURE_OPENAI_API_KEY"),
+            azure_deployment=os.getenv("AZURE_OPENAI_EMBEDDING_DEPLOYMENT"),
+            api_version=os.getenv("AZURE_OPENAI_API_VERSION")
+        ),
+    ),
+)
+
+# Add documents from any source
+knowledge.insert(path="/app/pdfs/")
 
 # Create a simple Agno agent with Azure OpenAI
 agno_assist = Agent(
@@ -20,6 +41,8 @@ agno_assist = Agent(
     add_history_to_context=True,  # include past runs
     num_history_runs=3,  # last 3 conversations
     markdown=True,
+    enable_agentic_memory=True,
+    knowledge=knowledge,
     debug_mode=True,
 )
 

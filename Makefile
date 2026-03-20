@@ -22,7 +22,7 @@ build:
 # Start containers in background
 up:
 	@echo "🚀 Subindo containers..."
-	docker-compose up -d
+	docker-compose up -d --build --force-recreate
 	@echo "✅ Containers rodando. Acesse: http://localhost:8000"
 
 # Stop and remove containers

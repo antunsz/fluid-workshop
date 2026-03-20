@@ -20,7 +20,7 @@ COPY requirements.txt .
 RUN uv pip install -r requirements.txt --system
 
 # Copy application code
-COPY main.py .
+COPY . .
 
 # Create data directory for SQLite database
 RUN mkdir -p /app/data
